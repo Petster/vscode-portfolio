@@ -13,6 +13,8 @@ import atoa from '../img/work_thumb/atoa.png'
 import myfirstsite from '../img/work_thumb/my-first-site.png';
 import vsportfolio from '../img/work_thumb/vs-portfolio.png'
 import ttshmg from '../img/work_thumb/ttshmg.png'
+import carollachance from '../img/work_thumb/carollachance.png'
+import profittf from '../img/work_thumb/profit-tf.png'
 
 export const workData = [
     {
@@ -105,6 +107,15 @@ export const workData = [
 
 export const profWork = [
     {
+        "title": "Profit.tf",
+        "desc": `Designed and built a web app for Team Fortress 2 traders to track their inventory and profits. Users sign in through Steam and scan their inventory, and the app picks up each item's details automatically, then tracks what was paid, what it sold for and the profit over time in keys, refined metal or USD.
+        <br/><br/>
+        Built with Next.js, React and MongoDB, with AI-assisted development using Claude Code. GitHub Actions runs the tests and build on pull requests and handles releases, including a database backup before each deploy, backed by an automated Jest test suite.
+        `,
+        "img_url": profittf,
+        "url": "https://profit.tf/"
+    },
+    {
         "title": "The Truth So Help Me Good",
         "desc": `Designed and developed a website for a local memoir writer who wanted to share their story. The site was built using NextJS and deployed to Vercel to keep costs low.
         <br/><br/>
@@ -115,14 +126,23 @@ export const profWork = [
         "url": "https://www.thetruthsohelpmegood.com/"
     },
     {
+        "title": "Ponderings - Carol LaChance",
+        "desc": `Designed and developed a website for a local memoir writer who wanted to share their story. The site was built using NextJS and deployed to Vercel to keep costs low.
+        <br/><br/>
+        I worked on this project with Carol around the same time as The Truth So Help Me Good, and we used a similar approach to building the site.
+        
+        `,
+        "img_url": carollachance,
+        "url": "https://www.carollachance.com/"
+    },
+    {
         "title": "Artists Talk on Art NYC",
-        "desc": `I manage Artists Talk on Art's event page and helped to create custom components for their SquareSpace website during their 50th anniversary.
-        <br/>
-        <br/>
-        I also helped them to integrate their Constant Contact forms into the site to streamline their email marketing
+        "desc": `I volunteered with Artists Talk on Art, where I managed their event page and helped to create custom components for their SquareSpace website during their 50th anniversary. I also helped them integrate their Constant Contact forms into the site to streamline their email marketing.
+        <br/><br/>
+        I had a great time working with them over the years, and I am grateful to have been part of what they do.
         `,
         "img_url": atoa,
-        "url": "https://www.atoanyc.org/"
+        "url": "https://www.artiststalkonart.org/"
     },
     {
         "title": "Coating Systems Group Website Management",
