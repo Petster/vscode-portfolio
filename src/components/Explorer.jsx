@@ -12,7 +12,7 @@ const Explorer = () => {
     const explorerPanels = ['OUTLINE', 'TIMELINE', 'MYSQL'];
     const componentsFolder = ['Bottom', 'Content', 'Explorer', 'ExplorerItem', 'FolderLayout', 'Layout', 'SidePanel', 'SkillCard', 'TabLayout', 'Tabs', 'WindowMenu', 'WorkCard'];
     const contextFolder = ['LineNumberContext', 'WindowMenuContext'];
-    const dataFolder = ['ContentData', 'skills', 'work'];
+    const dataFolder = ['ContentData'];
     const nodeModulesFolder = ['FontAwesome', 'Tailwind CSS', 'React', 'React-Dom', 'React-Router', 'Vite', 'PostCSS'];
 
     return (
@@ -51,22 +51,6 @@ const Explorer = () => {
                 )}
               </FolderLayout>
               <FolderLayout title='img' color='text-teal-400' initState={false} padding='pl-7'>
-                <FolderLayout title={'work_thumb'} color={'text-yellow-400'} initState={false} padding='pl-12'>
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="1.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="2.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="3.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="4.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="5.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="6.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="7.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="8.jpg" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="app.peterstergaming.png" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="atoa.png" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="bellevuework.png" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="my-first-site.png" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="provisio.png" icon={faImage} color="text-blue-300" padding="pl-20" />
-                  <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="soundsofsilence.png" icon={faImage} color="text-blue-300" padding="pl-20" />
-                </FolderLayout>
                 <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="2021_winter_dean_gpa.png" icon={faImage} color="text-blue-300" padding="pl-12" />
                 <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="2022_fall_dean.png" icon={faImage} color="text-blue-300" padding="pl-12" />
                 <ExplorerItem outLink url={'https://github.com/Petster/vscode-portfolio/tree/main/src/img'} title="2022_spring_dean.png" icon={faImage} color="text-blue-300" padding="pl-12" />

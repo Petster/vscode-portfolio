@@ -1,23 +1,70 @@
-import React, {useEffect} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useLineNumber} from "../context/LineNumberContext";
 import {useWindowMenu} from "../context/WindowMenuContext";
-import {profWork, workData} from "../data/work";
-import {skillsList} from "../data/skills";
 import WorkCard from "../components/WorkCard";
 import SkillCard from "../components/SkillCard";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import deanWinter from "../img/2021_winter_dean_gpa.png";
 import deanSpring from "../img/2022_spring_dean.png";
 import deanFall from "../img/2022_fall_dean.png";
 import deanSpring23 from "../img/2023_spring_dean.png";
 
+// Main portfolio site that publishes /portfolio.json.
+const PORTFOLIO_BASE = (import.meta.env.VITE_PORTFOLIO_BASE_URL || 'https://www.jpalmeri.dev').replace(/\/+$/, '');
+
+const withAbsoluteImage = (entry) => ({ ...entry, img_url: new URL(entry.img_url, `${PORTFOLIO_BASE}/`).href });
+
+const WorkGrid = ({ entries }) => (
+    <div className="masonry-container masonry-responsive p-2">
+        {entries.map((da, index) =>
+            <WorkCard key={index} name={da.title} desc={da.desc} url={da.url !== "#" ? da.url : ""} img={da.img_url} />
+        )}
+    </div>
+)
+
 const Portfolio = () => {
     const { setLineNumber } = useLineNumber();
     const { setCurrentPage } = useWindowMenu();
+    const [data, setData] = useState(null);
+    const [failed, setFailed] = useState(false);
 
     useEffect(() => {
         setLineNumber("151");
         setCurrentPage("Portfolio.jsx")
     }, [setLineNumber, setCurrentPage]);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        fetch(`${PORTFOLIO_BASE}/portfolio.json`, { signal: controller.signal })
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then((json) => setData({
+                freelance: json.freelance.map(withAbsoluteImage),
+                school: json.school.map(withAbsoluteImage),
+                skills: json.skills,
+            }))
+            .catch((err) => { if (err.name !== 'AbortError') setFailed(true); });
+        return () => controller.abort();
+    }, []);
+
+    if (failed) {
+        return (
+            <div className='flex justify-center text-white text-lg p-8'>
+                <a href={`${PORTFOLIO_BASE}/portfolio`} target="_blank" rel="noreferrer" className='text-purple-300 hover:underline'>View my portfolio</a>
+            </div>
+        )
+    }
+
+    if (!data) {
+        return (
+            <div className='flex justify-center text-zinc-400 p-8' title='Loading portfolio'>
+                <FontAwesomeIcon icon={faSpinner} spin size="2x" />
+            </div>
+        )
+    }
 
       return (
         <div className='flex flex-row gap-5 text-white text-sm p-4'>
@@ -30,11 +77,7 @@ const Portfolio = () => {
                         <div className="flex-grow"></div>
                     </div>
                     <hr/>
-                    <div className="masonry-container masonry-responsive p-2">
-                        {profWork.map((da, index) =>
-                            da.url !== "#" ? (<WorkCard key={index} name={da.title} desc={da.desc} url={da.url} img={da.img_url} />) : (<WorkCard key={index} name={da.title} desc={da.desc} url={""} img={da.img_url} />)
-                        )}
-                    </div>
+                    <WorkGrid entries={data.freelance} />
 
                     <div className="flex items-center justify-center content-center">
                         <div>
@@ -63,11 +106,7 @@ const Portfolio = () => {
                             </a>
                         </div>
                     </div>
-                    <div className="masonry-container masonry-responsive p-2">
-                        {workData.map((da, index) =>
-                            da.url !== "#" ? (<WorkCard key={index} name={da.title} desc={da.desc} url={da.url} img={da.img_url} />) : (<WorkCard key={index} name={da.title} desc={da.desc} url={""} img={da.img_url} />)
-                        )}
-                    </div>
+                    <WorkGrid entries={data.school} />
                 </section>
 
                 <section className="p-4 text-white rounded-none sm:rounded-md">
@@ -79,7 +118,7 @@ const Portfolio = () => {
                     </div>
                     <hr/>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 p-5">
-                        {skillsList['Programming Languages'].map((da, index) =>
+                        {(data.skills['Programming Languages'] || []).map((da, index) =>
                             da.type === "Web" ? (<SkillCard bg="bg-red-500 code" name={da.name} key={index} icon={da.icon}></SkillCard>)
                                 : (<SkillCard bg="bg-blue-500 code" name={da.name} key={index} icon={da.icon}></SkillCard>)
                         )}
@@ -93,7 +132,7 @@ const Portfolio = () => {
                     </div>
                     <hr/>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 p-5">
-                        {skillsList['Graphic Design/Video Editing'].map((da, index) => {
+                        {(data.skills['Graphic Design/Video Editing'] || []).map((da, index) => {
                             return (<SkillCard bg="bg-yellow-500 vp" name={da.name} key={index} icon={da.icon}></SkillCard>)
                         })}
                     </div>
