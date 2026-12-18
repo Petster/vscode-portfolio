@@ -26,6 +26,23 @@ import {
       "Programming Languages": [
         {
           "type": "Web",
+          "name": "Java",
+          "icon": faJava,
+          "link": "",
+        },
+        {
+          "type": "Web",
+          "name": "React",
+          "icon": faReact,
+          "link": "",
+        },
+        {
+          "type": "Web",
+          "name": "JavaScript",
+          "icon": faJs,
+        },
+        {
+          "type": "Web",
           "name": "HTML",
           "icon": faHtml5
         },
@@ -36,25 +53,9 @@ import {
         },
         {
           "type": "Web",
-          "name": "JavaScript",
-          "icon": faJs,
-        },
-        {
-          "type": "Web",
-          "name": "React",
-          "icon": faReact,
+          "name": "Node.js",
+          "icon": faNodeJs,
           "link": "",
-        },
-        {
-          "type": "Web",
-          "name": "Java",
-          "icon": faJava,
-          "link": "",
-        },
-        {
-          "type": "Web",
-          "name": "MySQL",
-          "icon": faBuffer,
         },
         {
           "type": "Web",
@@ -63,9 +64,8 @@ import {
         },
         {
           "type": "Web",
-          "name": "Node.js",
-          "icon": faNodeJs,
-          "link": "",
+          "name": "MySQL",
+          "icon": faBuffer,
         },
         {
           "type": "Programming",
