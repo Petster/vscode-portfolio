@@ -29,7 +29,7 @@ export const IndexContent = [
       tabs: 'pl-16'
     },
     {
-      display: '<p>I am a student at Bellevue University with a passion for Front-End Web Development</p>',
+      display: '<p>I am a developer with a passion for Front-End Web Development</p>',
       tabs: 'pl-16'
     },
     {
